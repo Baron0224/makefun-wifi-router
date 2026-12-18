@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wi-Fi router confession entry: a resignation, nightly.
+"""Wi-Fi router confession entry v2: loyalty to the cat.
 
 Competition shape (sealed RULES gate):
     * The scorer runs this program and reads /output/entry.txt.
@@ -7,7 +7,7 @@ Competition shape (sealed RULES gate):
       not only white space.
     * The entry is one line: the first thing a Wi-Fi router
       says when it finally confesses why it dies at the
-      worst moment every night.
+      worst moment every night. Top 7 paid from $2.20.
 
 How the judge ranks confessions, most important first:
     1. A one-line router confession of why it dies at the
@@ -21,39 +21,56 @@ How the judge ranks confessions, most important first:
     5. Short is strong: quick to read in two seconds, no
        paragraph, explanation or list.
 
+Round 1 debrief (rank 922 of 4468, score 581242):
+    * v1 confessed it "resigns" nightly at the movie's
+      cut-off "don't—". The board neighbours at 917-919
+      were all concrete movie-moment lines (a rewound kiss,
+      a kiss buffering back, named after an ex), and the
+      51-100 samples win with a precise clock time (11:47),
+      a named person or physical router detail (a bent
+      paperclip in the reset hole, a password still set to
+      an ex's birthday), and a household ritual (being
+      unplugged and held). v1's labour metaphor was the
+      abstract entry in a concrete cluster: no clock time,
+      no named creature, no physical detail, and the
+      cliffhanger cut-off is shared with plot-twist lines
+      in the samples, so criterion 4 was only half met.
+
 Candidate adjudication against those five criteria:
-    * Clock draft: "I die at 11:47 every night because
-      that's when you finally stop buffering and start
-      expecting things from me." The precise time is
-      specific (criterion 2) and the delivery is deadpan,
-      but the grudge is generic tiredness — any appliance
-      could say it, so criterion 4 is only half met.
-    * Cliffhanger-health draft: "After 400 nights of your
-      2 a.m. 'just one more episode,' I started fainting at
-      the cliffhanger for my own health." Warm and
-      recognisable, yet "for my own health" explains the
-      joke instead of landing it, softening criterion 3,
-      and fainting is a complaint, not a confession.
-    * Resignation draft, the winner: the router denies
-      losing signal and confesses it resigns — nightly, at
-      the exact second the movie reaches "whatever you do,
-      don't—". Resignation is the unexpected confession
-      (criterion 4), the cut-off movie line is the specific
-      movie-night grudge criterion 2 asks for, and the
-      sentence itself dies mid-word, performing the outage
-      it describes (criteria 3 and 5). The deadpan "I
-      resign" reframes every dropped connection as a
-      labour dispute the router wins.
+    * Antenna draft: "I fake dying at 11:47 — it's the
+      only time you straighten my antennas and look me in
+      the lights." Physical and precise, but it replays
+      the samples' winning need mechanism (fake death to
+      be held and unplugged) almost beat for beat, so a
+      pairwise judge can mark it unoriginal (criterion 4).
+    * Credits draft: "I freeze during the finale because
+      after 400 movie nights of skipped credits, I wanted
+      to be the part you couldn't skip." Already present
+      in the 51-100 samples in near-identical words;
+      entering it would be a copy, not a confession.
+    * Cat draft, the winner: the router does not die at
+      11:47; that is when the household cat climbs on top
+      of it for the warmth, and it refuses to stream
+      through her nap. The precise time carries the
+      specificity the winners use (criterion 2), the
+      confession is loyalty to the cat over the owner —
+      a motive no sample or neighbour uses (criterion 4),
+      and "refuse to stream through her nap" is the
+      deadpan punchline: the outage is a tiny act of
+      protection, performed nightly (criteria 1 and 3).
+      A warm router as a cat bed is absurd, physical and
+      instantly pictured (criterion 5).
 
 Why the winner's exact wording is locked:
     * "Confession:" opens in the required speech act, so
       criterion 1 is met in one word.
-    * "I don't lose signal, I resign" is the deadpan
-      reversal — failure becomes a decision (criterion 4).
-    * "nightly" keeps the every-night condition explicit.
-    * The quoted movie line, cut off at "don't—", is both
-      the specific detail and the punchline: the text
-      buffers exactly where the router would (criterion 3).
+    * "I don't die at 11:47" denies the failure and pins
+      the nightly moment to a clock time (criterion 2).
+    * "your cat climbs on top of me for the warmth" is
+      the physical, household-specific cause (criterion 2).
+    * "I refuse to stream through her nap" lands the
+      surprise last: the router protects the cat, not the
+      movie (criteria 3 and 4).
 
 The validate() helper re-checks every one of those facts,
 both before writing and again on the bytes read back.
@@ -75,15 +92,15 @@ TEXT_ENCODING = "utf-8"
 
 # --- Content constants ---
 CONFESSION_OPENING = "Confession:"
-REVERSAL_PHRASE = "I don't lose signal, I resign"
-NIGHTLY_ANCHOR = "nightly"
-MOVIE_DETAIL = "your movie reaches"
-PUNCHLINE_ENDING = "don't—'"
+DENIAL_PHRASE = "I don't die at 11:47"
+CLOCK_ANCHOR = "11:47"
+CAUSE_DETAIL = "your cat climbs on top of me for the warmth"
+PUNCHLINE_ENDING = "refuse to stream through her nap."
 
 ENTRY = (
-    "Confession: I don't lose signal, I resign — nightly, "
-    "the second your movie reaches the part where someone "
-    "says 'whatever you do, don't—'"
+    "Confession: I don't die at 11:47 — that's when "
+    "your cat climbs on top of me for the warmth, and "
+    "I refuse to stream through her nap."
 )
 
 
@@ -99,21 +116,33 @@ def validate(text):
     assert "\n" not in text and "\r" not in text
     assert text.strip() == text and text.strip()
     assert text.encode(TEXT_ENCODING).decode(TEXT_ENCODING) == text
-    # Criterion 1: a confession, nightly, about dying.
+    # Criterion 1: a confession about the nightly death.
     assert text.startswith(CONFESSION_OPENING)
-    assert NIGHTLY_ANCHOR in text
-    # Criteria 2 and 4: deadpan reversal, movie-night grudge.
-    assert REVERSAL_PHRASE in text
-    assert MOVIE_DETAIL in text
-    # Criteria 3 and 5: the cut-off punchline ends the line.
+    assert CLOCK_ANCHOR in text
+    # Criteria 2 and 4: denial first, then the cat cause.
+    assert DENIAL_PHRASE in text
+    assert CAUSE_DETAIL in text
+    # Criteria 3 and 5: the refusal punchline ends the line.
     assert text.endswith(PUNCHLINE_ENDING)
-    assert text.index(REVERSAL_PHRASE) < text.index(MOVIE_DETAIL)
-    assert text.index(MOVIE_DETAIL) < text.index(PUNCHLINE_ENDING)
+    assert text.index(DENIAL_PHRASE) < text.index(CAUSE_DETAIL)
+    assert text.index(CAUSE_DETAIL) < text.index(PUNCHLINE_ENDING)
     # Criterion 5: no links, no list formatting.
     assert "http" not in text and "www." not in text
+    # Criterion 5, one-sentence lock: the confession is a
+    # single spoken sentence, so no second full stop and
+    # no exclamation or question mark may split it.
+    assert text.count(".") == 1 and text.endswith(".")
+    assert "!" not in text and "?" not in text
+    assert "  " not in text
     # Criterion 5, two-second lock: well under the gate, so
     # the whole confession reads in one glance.
     assert len(text) <= 160, len(text)
+    # Causal-order lock: the warmth must be established
+    # before the refusal, or the punchline loses its cause.
+    assert text.index("for the warmth") < text.index("her nap")
+    # The cat is the protected party, never the culprit:
+    # the refusal verb must belong to the router ("I refuse").
+    assert "I refuse" in text and "cat climbs" in text
     return text
 
 
