@@ -78,6 +78,13 @@ def validate(text):
     assert text.index("I die") < text.index("only visit")
     assert "I like watching" in text
     assert "!" not in text and "?" not in text
+    # Third-pass improvement (after re-running the entry
+    # and re-reading criterion 1): the confession must
+    # state its cause, not just its schedule, so lock the
+    # causal "because" between the death and the motive,
+    # and keep "kneel" as the final content word.
+    assert text.index("I die") < text.index("because") < text.index("kneel")
+    assert text.rstrip(".").endswith("kneel")
     return text
 
 
