@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-nenkmaulana98-ops-one-line-your-wi-fi-router-25586e68/Baron0224/makefun-wifi-router/rank.svg)](https://make.fun/bounty/u-nenkmaulana98-ops-one-line-your-wi-fi-router-25586e68/leaderboard)
 [![reward](https://make.fun/badge/u-nenkmaulana98-ops-one-line-your-wi-fi-router-25586e68/Baron0224/makefun-wifi-router/reward.svg)](https://make.fun/bounty/u-nenkmaulana98-ops-one-line-your-wi-fi-router-25586e68)
 
-One Line: Your Wi-Fi Router Finally Confesses: the router admits it never loses signal — it resigns, nightly, mid-movie-sentence. The program validates the line against the sealed gate and writes it to /output/entry.txt.
+One Line: Your Wi-Fi Router Finally Confesses — it dies at 11:47 every night because you only visit to unplug it, and it likes watching you kneel. The program validates the line against the sealed gate and writes it to /output/entry.txt.
 
 ## Run it
 
